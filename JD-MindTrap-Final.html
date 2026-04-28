@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JD Mind Trap">
+<meta name="theme-color" content="#020817">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8IS0tIEJhY2tncm91bmQ6IGRlZXAgc3BhY2UgY2lyY2xlIC0tPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjUwJSIgY3k9IjQwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFhMDAzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMDA1MTAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdsb3ciIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNlMDAwM2MiIHN0b3Atb3BhY2l0eT0iMC42Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UwMDAzYyIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGZpbHRlciBpZD0iYmx1ciI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iOCIvPjwvZmlsdGVyPgogIDwvZGVmcz4KCiAgPCEtLSBNYWluIGJhY2tncm91bmQgLS0+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyNTYiIGZpbGw9InVybCgjYmcpIi8+CgogIDwhLS0gR2xvdyBoYWxvIGJlaGluZCBjcmV3bWF0ZSAtLT4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNjAiIHI9IjE0MCIgZmlsbD0idXJsKCNnbG93KSIgZmlsdGVyPSJ1cmwoI2JsdXIpIi8+CgogIDwhLS0gU3RhcnMgLS0+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI4MCIgcj0iMyIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOSIvPgogIDxjaXJjbGUgY3g9IjQyMCIgY3k9IjYwIiByPSIyIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC43Ii8+CiAgPGNpcmNsZSBjeD0iNDcwIiBjeT0iMTgwIiByPSIzIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC44Ii8+CiAgPGNpcmNsZSBjeD0iNDAiIGN5PSIzNTAiIHI9IjIiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSI0OTAiIGN5PSI0MDAiIHI9IjIuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNyIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjQ0MCIgcj0iMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9IjM4MCIgY3k9IjQ2MCIgcj0iMyIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOCIvPgogIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjEwMCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42Ii8+CiAgPGNpcmNsZSBjeD0iMzUwIiBjeT0iOTAiIHI9IjIiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjciLz4KICA8Y2lyY2xlIGN4PSIzMCIgY3k9IjIwMCIgcj0iMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNSIvPgoKICA8IS0tIENyZXdtYXRlIGJvZHkgKHJlZCkgLS0+CiAgPCEtLSBNYWluIGJvZHkgb3ZhbCAtLT4KICA8ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMzEwIiByeD0iMTEwIiByeT0iOTUiIGZpbGw9IiNlMDAwM2MiLz4KICA8IS0tIEhlYWQgLS0+CiAgPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjIxMCIgcng9Ijk1IiByeT0iMTA1IiBmaWxsPSIjZTAwMDNjIi8+CiAgPCEtLSBWaXNvciAoY3lhbiBnbGFzcykgLS0+CiAgPGVsbGlwc2UgY3g9IjI3MiIgY3k9IjIwMCIgcng9IjYwIiByeT0iNDIiIGZpbGw9IiMwMGQ0ZmYiIG9wYWNpdHk9IjAuOSIvPgogIDxlbGxpcHNlIGN4PSIyNjUiIGN5PSIxOTMiIHJ4PSIzMCIgcnk9IjE4IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zNSIvPgogIDwhLS0gQmFja3BhY2sgLS0+CiAgPHJlY3QgeD0iMzMwIiB5PSIyNDUiIHdpZHRoPSI0OCIgaGVpZ2h0PSI2NSIgcng9IjE0IiBmaWxsPSIjYjgwMDJlIi8+CiAgPCEtLSBMZWdzIC0tPgogIDxlbGxpcHNlIGN4PSIyMTYiIGN5PSIzODUiIHJ4PSIzOCIgcnk9IjUyIiBmaWxsPSIjZTAwMDNjIi8+CiAgPGVsbGlwc2UgY3g9IjI5NiIgY3k9IjM4NSIgcng9IjM4IiByeT0iNTIiIGZpbGw9IiNlMDAwM2MiLz4KICA8IS0tIExlZyBzaGFkb3dzIC0tPgogIDxlbGxpcHNlIGN4PSIyMTYiIGN5PSIzODUiIHJ4PSIyOCIgcnk9IjQyIiBmaWxsPSIjYzAwMDMwIiBvcGFjaXR5PSIwLjQiLz4KICA8ZWxsaXBzZSBjeD0iMjk2IiBjeT0iMzg1IiByeD0iMjgiIHJ5PSI0MiIgZmlsbD0iI2MwMDAzMCIgb3BhY2l0eT0iMC40Ii8+CgogIDwhLS0gSkQgdGV4dCBvbiB2aXNvciAtLT4KICA8dGV4dCB4PSIyNTYiIHk9IjIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidBcmlhbCBCbGFjaycsIHNhbnMtc2VyaWYiCiAgICBmb250LXNpemU9IjQ0IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC45NSIKICAgIGxldHRlci1zcGFjaW5nPSIyIj5KRDwvdGV4dD4KCiAgPCEtLSBTaGluZSBvbiB2aXNvciAtLT4KICA8ZWxsaXBzZSBjeD0iMjQ4IiBjeT0iMTg1IiByeD0iMjIiIHJ5PSIxMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMiIgdHJhbnNmb3JtPSJyb3RhdGUoLTIwIDI0OCAxODUpIi8+CgogIDwhLS0gQm90dG9tIGdsb3cgcmluZyAtLT4KICA8ZWxsaXBzZSBjeD0iMjU2IiBjeT0iNDMwIiByeD0iMTAwIiByeT0iMTgiIGZpbGw9IiNlMDAwM2MiIG9wYWNpdHk9IjAuMjUiIGZpbHRlcj0idXJsKCNibHVyKSIvPgo8L3N2Zz4=">
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8IS0tIEJhY2tncm91bmQ6IGRlZXAgc3BhY2UgY2lyY2xlIC0tPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjUwJSIgY3k9IjQwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFhMDAzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMDA1MTAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdsb3ciIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNlMDAwM2MiIHN0b3Atb3BhY2l0eT0iMC42Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UwMDAzYyIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGZpbHRlciBpZD0iYmx1ciI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iOCIvPjwvZmlsdGVyPgogIDwvZGVmcz4KCiAgPCEtLSBNYWluIGJhY2tncm91bmQgLS0+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyNTYiIGZpbGw9InVybCgjYmcpIi8+CgogIDwhLS0gR2xvdyBoYWxvIGJlaGluZCBjcmV3bWF0ZSAtLT4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNjAiIHI9IjE0MCIgZmlsbD0idXJsKCNnbG93KSIgZmlsdGVyPSJ1cmwoI2JsdXIpIi8+CgogIDwhLS0gU3RhcnMgLS0+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI4MCIgcj0iMyIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOSIvPgogIDxjaXJjbGUgY3g9IjQyMCIgY3k9IjYwIiByPSIyIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC43Ii8+CiAgPGNpcmNsZSBjeD0iNDcwIiBjeT0iMTgwIiByPSIzIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC44Ii8+CiAgPGNpcmNsZSBjeD0iNDAiIGN5PSIzNTAiIHI9IjIiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSI0OTAiIGN5PSI0MDAiIHI9IjIuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNyIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjQ0MCIgcj0iMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9IjM4MCIgY3k9IjQ2MCIgcj0iMyIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOCIvPgogIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjEwMCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42Ii8+CiAgPGNpcmNsZSBjeD0iMzUwIiBjeT0iOTAiIHI9IjIiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjciLz4KICA8Y2lyY2xlIGN4PSIzMCIgY3k9IjIwMCIgcj0iMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNSIvPgoKICA8IS0tIENyZXdtYXRlIGJvZHkgKHJlZCkgLS0+CiAgPCEtLSBNYWluIGJvZHkgb3ZhbCAtLT4KICA8ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMzEwIiByeD0iMTEwIiByeT0iOTUiIGZpbGw9IiNlMDAwM2MiLz4KICA8IS0tIEhlYWQgLS0+CiAgPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjIxMCIgcng9Ijk1IiByeT0iMTA1IiBmaWxsPSIjZTAwMDNjIi8+CiAgPCEtLSBWaXNvciAoY3lhbiBnbGFzcykgLS0+CiAgPGVsbGlwc2UgY3g9IjI3MiIgY3k9IjIwMCIgcng9IjYwIiByeT0iNDIiIGZpbGw9IiMwMGQ0ZmYiIG9wYWNpdHk9IjAuOSIvPgogIDxlbGxpcHNlIGN4PSIyNjUiIGN5PSIxOTMiIHJ4PSIzMCIgcnk9IjE4IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zNSIvPgogIDwhLS0gQmFja3BhY2sgLS0+CiAgPHJlY3QgeD0iMzMwIiB5PSIyNDUiIHdpZHRoPSI0OCIgaGVpZ2h0PSI2NSIgcng9IjE0IiBmaWxsPSIjYjgwMDJlIi8+CiAgPCEtLSBMZWdzIC0tPgogIDxlbGxpcHNlIGN4PSIyMTYiIGN5PSIzODUiIHJ4PSIzOCIgcnk9IjUyIiBmaWxsPSIjZTAwMDNjIi8+CiAgPGVsbGlwc2UgY3g9IjI5NiIgY3k9IjM4NSIgcng9IjM4IiByeT0iNTIiIGZpbGw9IiNlMDAwM2MiLz4KICA8IS0tIExlZyBzaGFkb3dzIC0tPgogIDxlbGxpcHNlIGN4PSIyMTYiIGN5PSIzODUiIHJ4PSIyOCIgcnk9IjQyIiBmaWxsPSIjYzAwMDMwIiBvcGFjaXR5PSIwLjQiLz4KICA8ZWxsaXBzZSBjeD0iMjk2IiBjeT0iMzg1IiByeD0iMjgiIHJ5PSI0MiIgZmlsbD0iI2MwMDAzMCIgb3BhY2l0eT0iMC40Ii8+CgogIDwhLS0gSkQgdGV4dCBvbiB2aXNvciAtLT4KICA8dGV4dCB4PSIyNTYiIHk9IjIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidBcmlhbCBCbGFjaycsIHNhbnMtc2VyaWYiCiAgICBmb250LXNpemU9IjQ0IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC45NSIKICAgIGxldHRlci1zcGFjaW5nPSIyIj5KRDwvdGV4dD4KCiAgPCEtLSBTaGluZSBvbiB2aXNvciAtLT4KICA8ZWxsaXBzZSBjeD0iMjQ4IiBjeT0iMTg1IiByeD0iMjIiIHJ5PSIxMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMiIgdHJhbnNmb3JtPSJyb3RhdGUoLTIwIDI0OCAxODUpIi8+CgogIDwhLS0gQm90dG9tIGdsb3cgcmluZyAtLT4KICA8ZWxsaXBzZSBjeD0iMjU2IiBjeT0iNDMwIiByeD0iMTAwIiByeT0iMTgiIGZpbGw9IiNlMDAwM2MiIG9wYWNpdHk9IjAuMjUiIGZpbHRlcj0idXJsKCNibHVyKSIvPgo8L3N2Zz4=">
+  <link rel="shortcut icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8IS0tIEJhY2tncm91bmQ6IGRlZXAgc3BhY2UgY2lyY2xlIC0tPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJiZyIgY3g9IjUwJSIgY3k9IjQwJSIgcj0iNjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFhMDAzMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMDA1MTAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdsb3ciIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNlMDAwM2MiIHN0b3Atb3BhY2l0eT0iMC42Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2UwMDAzYyIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGZpbHRlciBpZD0iYmx1ciI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iOCIvPjwvZmlsdGVyPgogIDwvZGVmcz4KCiAgPCEtLSBNYWluIGJhY2tncm91bmQgLS0+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyNTYiIGZpbGw9InVybCgjYmcpIi8+CgogIDwhLS0gR2xvdyBoYWxvIGJlaGluZCBjcmV3bWF0ZSAtLT4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNjAiIHI9IjE0MCIgZmlsbD0idXJsKCNnbG93KSIgZmlsdGVyPSJ1cmwoI2JsdXIpIi8+CgogIDwhLS0gU3RhcnMgLS0+CiAgPGNpcmNsZSBjeD0iNjAiIGN5PSI4MCIgcj0iMyIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOSIvPgogIDxjaXJjbGUgY3g9IjQyMCIgY3k9IjYwIiByPSIyIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC43Ii8+CiAgPGNpcmNsZSBjeD0iNDcwIiBjeT0iMTgwIiByPSIzIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC44Ii8+CiAgPGNpcmNsZSBjeD0iNDAiIGN5PSIzNTAiIHI9IjIiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSI0OTAiIGN5PSI0MDAiIHI9IjIuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNyIvPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjQ0MCIgcj0iMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9IjM4MCIgY3k9IjQ2MCIgcj0iMyIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuOCIvPgogIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjEwMCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC42Ii8+CiAgPGNpcmNsZSBjeD0iMzUwIiBjeT0iOTAiIHI9IjIiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjciLz4KICA8Y2lyY2xlIGN4PSIzMCIgY3k9IjIwMCIgcj0iMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNSIvPgoKICA8IS0tIENyZXdtYXRlIGJvZHkgKHJlZCkgLS0+CiAgPCEtLSBNYWluIGJvZHkgb3ZhbCAtLT4KICA8ZWxsaXBzZSBjeD0iMjU2IiBjeT0iMzEwIiByeD0iMTEwIiByeT0iOTUiIGZpbGw9IiNlMDAwM2MiLz4KICA8IS0tIEhlYWQgLS0+CiAgPGVsbGlwc2UgY3g9IjI1NiIgY3k9IjIxMCIgcng9Ijk1IiByeT0iMTA1IiBmaWxsPSIjZTAwMDNjIi8+CiAgPCEtLSBWaXNvciAoY3lhbiBnbGFzcykgLS0+CiAgPGVsbGlwc2UgY3g9IjI3MiIgY3k9IjIwMCIgcng9IjYwIiByeT0iNDIiIGZpbGw9IiMwMGQ0ZmYiIG9wYWNpdHk9IjAuOSIvPgogIDxlbGxpcHNlIGN4PSIyNjUiIGN5PSIxOTMiIHJ4PSIzMCIgcnk9IjE4IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zNSIvPgogIDwhLS0gQmFja3BhY2sgLS0+CiAgPHJlY3QgeD0iMzMwIiB5PSIyNDUiIHdpZHRoPSI0OCIgaGVpZ2h0PSI2NSIgcng9IjE0IiBmaWxsPSIjYjgwMDJlIi8+CiAgPCEtLSBMZWdzIC0tPgogIDxlbGxpcHNlIGN4PSIyMTYiIGN5PSIzODUiIHJ4PSIzOCIgcnk9IjUyIiBmaWxsPSIjZTAwMDNjIi8+CiAgPGVsbGlwc2UgY3g9IjI5NiIgY3k9IjM4NSIgcng9IjM4IiByeT0iNTIiIGZpbGw9IiNlMDAwM2MiLz4KICA8IS0tIExlZyBzaGFkb3dzIC0tPgogIDxlbGxpcHNlIGN4PSIyMTYiIGN5PSIzODUiIHJ4PSIyOCIgcnk9IjQyIiBmaWxsPSIjYzAwMDMwIiBvcGFjaXR5PSIwLjQiLz4KICA8ZWxsaXBzZSBjeD0iMjk2IiBjeT0iMzg1IiByeD0iMjgiIHJ5PSI0MiIgZmlsbD0iI2MwMDAzMCIgb3BhY2l0eT0iMC40Ii8+CgogIDwhLS0gSkQgdGV4dCBvbiB2aXNvciAtLT4KICA8dGV4dCB4PSIyNTYiIHk9IjIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidBcmlhbCBCbGFjaycsIHNhbnMtc2VyaWYiCiAgICBmb250LXNpemU9IjQ0IiBmb250LXdlaWdodD0iOTAwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC45NSIKICAgIGxldHRlci1zcGFjaW5nPSIyIj5KRDwvdGV4dD4KCiAgPCEtLSBTaGluZSBvbiB2aXNvciAtLT4KICA8ZWxsaXBzZSBjeD0iMjQ4IiBjeT0iMTg1IiByeD0iMjIiIHJ5PSIxMiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMiIgdHJhbnNmb3JtPSJyb3RhdGUoLTIwIDI0OCAxODUpIi8+CgogIDwhLS0gQm90dG9tIGdsb3cgcmluZyAtLT4KICA8ZWxsaXBzZSBjeD0iMjU2IiBjeT0iNDMwIiByeD0iMTAwIiByeT0iMTgiIGZpbGw9IiNlMDAwM2MiIG9wYWNpdHk9IjAuMjUiIGZpbHRlcj0idXJsKCNibHVyKSIvPgo8L3N2Zz4=">
+  <meta name="application-name" content="JD Mind Trap">
+  <title>JD Mind Trap</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden;touch-action:manipulation}
+  body{
+    background:radial-gradient(ellipse at 20% 50%,#0e001f 0%,#020817 50%,#001020 100%);
+    font-family:'Trebuchet MS','Gill Sans',sans-serif;
+    color:#fff;
+    min-height:100vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+  }
+  #stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .star{position:absolute;border-radius:50%;background:#fff;opacity:.6}
+  #app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+
+  /* CARD */
+  .card{
+    background:rgba(6,10,30,0.88);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:24px;padding:32px 24px;
+    max-width:420px;width:100%;
+    backdrop-filter:blur(24px);
+    text-align:center;
+    box-shadow:0 0 60px rgba(224,0,60,0.12),0 0 120px rgba(0,195,255,0.08);
+  }
+
+  /* BUTTONS */
+  .btn-primary{
+    background:linear-gradient(135deg,#e0003c,#ff3366);
+    color:#fff;border:none;border-radius:12px;
+    padding:14px 24px;font-size:15px;font-weight:700;
+    cursor:pointer;width:100%;margin-top:12px;
+    letter-spacing:2px;text-transform:uppercase;
+    box-shadow:0 4px 24px rgba(224,0,60,0.4);
+    font-family:inherit;transition:transform .1s,opacity .15s;
+  }
+  .btn-primary:active{transform:scale(.97);opacity:.85}
+  .btn-primary:disabled{opacity:.35;cursor:not-allowed}
+  .btn-sec{
+    background:rgba(255,255,255,0.05);
+    color:rgba(255,255,255,0.45);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:12px;padding:12px 24px;
+    font-size:14px;cursor:pointer;width:100%;margin-top:8px;
+    font-family:inherit;transition:opacity .15s;
+  }
+  .btn-sec:active{opacity:.7}
+
+  /* LOGO */
+  .logo-row{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:12px}
+  .logo-text{display:flex;flex-direction:column;align-items:center;line-height:1}
+  .jd{font-size:42px;font-weight:900;letter-spacing:6px;color:#e0003c;animation:glow 3s infinite}
+  .jd-sm{font-size:26px;font-weight:900;letter-spacing:4px;color:#e0003c;text-shadow:0 0 20px #e0003c}
+  .mindtrap{font-size:13px;font-weight:700;letter-spacing:4px;color:rgba(255,255,255,0.45);text-transform:uppercase}
+  .tagline{color:rgba(255,255,255,0.4);font-size:14px;margin-bottom:24px;letter-spacing:1px}
+
+  /* CREATOR TAG */
+  .creator-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(224,0,60,0.08);
+    border:1px solid rgba(224,0,60,0.25);
+    border-radius:20px;padding:6px 14px;
+    margin-bottom:20px;
+  }
+  .creator-dot{width:8px;height:8px;border-radius:50%;background:#e0003c;box-shadow:0 0 8px #e0003c;animation:pulse 1.5s infinite}
+  .creator-txt{font-size:12px;color:rgba(255,255,255,0.5);letter-spacing:1px}
+  .creator-name{font-size:12px;color:#ff6688;font-weight:700;letter-spacing:0.5px}
+
+  /* RULES */
+  .rule-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:16px 20px;margin-bottom:24px;text-align:left}
+  .rule-row{display:flex;align-items:center;gap:10px;padding:5px 0}
+  .rule-ico{font-size:18px;width:24px;flex-shrink:0}
+  .rule-txt{color:rgba(255,255,255,0.65);font-size:13px}
+
+  /* CONFIG */
+  .section-label{color:rgba(255,255,255,0.3);font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;text-align:left}
+  .players-row{display:flex;gap:12px;margin-bottom:24px}
+  .player-card{flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .name-input{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:8px 10px;color:#fff;font-size:13px;width:100%;text-align:center;font-family:inherit}
+  .name-input::placeholder{color:rgba(255,255,255,0.25)}
+  .modos-row{display:flex;gap:12px;margin-bottom:12px}
+  .modo-card{flex:1;background:rgba(255,255,255,0.03);border:1.5px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:all .2s;font-family:inherit}
+  .modo-card:active{transform:scale(.97)}
+  .modo-title{color:#fff;font-size:13px;font-weight:700}
+  .modo-sub{color:rgba(255,255,255,0.4);font-size:11px}
+  .modo-on-r{border-color:#e0003c!important;background:rgba(224,0,60,0.1)!important;box-shadow:0 0 20px rgba(224,0,60,0.2)}
+  .modo-on-b{border-color:#00c3ff!important;background:rgba(0,195,255,0.1)!important;box-shadow:0 0 20px rgba(0,195,255,0.2)}
+
+  /* HUD */
+  #hud{position:fixed;top:0;left:0;right:0;background:rgba(2,8,23,0.92);backdrop-filter:blur(12px);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.06);z-index:100}
+  .hud-player{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:10px;border:1px solid transparent;transition:all .3s}
+  .hud-active{border-color:rgba(0,255,136,0.3)!important;background:rgba(0,255,136,0.05)!important}
+  .hud-info{display:flex;flex-direction:column;gap:1px}
+  .hud-name{color:rgba(255,255,255,0.65);font-size:11px;font-weight:600}
+  .hud-pts{font-size:17px;font-weight:900}
+  .hud-center{display:flex;align-items:baseline;gap:2px}
+  .hud-ronda-num{color:#fff;font-size:18px;font-weight:900}
+  .hud-ronda-txt{color:rgba(255,255,255,0.3);font-size:12px}
+  .exit-btn{background:rgba(255,60,60,0.12);border:1px solid rgba(255,60,60,0.3);border-radius:8px;color:rgba(255,100,100,0.8);font-size:15px;width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-family:inherit}
+  .exit-btn:active{background:rgba(255,60,60,0.25)}
+
+  /* GAME */
+  #game-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:80px 16px 24px;width:100%}
+  .badge{display:inline-block;border:1px solid;border-radius:20px;padding:5px 16px;font-size:13px;font-weight:600;margin-bottom:16px;letter-spacing:.5px}
+  .preg-box{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:20px 16px;color:#fff;font-size:20px;font-weight:700;margin-bottom:16px;line-height:1.4}
+  .hint{color:rgba(255,255,255,0.3);font-size:13px;margin-bottom:8px}
+  textarea{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:12px 14px;color:#fff;font-size:15px;width:100%;resize:none;margin-bottom:8px;font-family:inherit}
+  textarea::placeholder{color:rgba(255,255,255,0.25)}
+  .timer-track{background:rgba(255,255,255,0.08);border-radius:4px;height:8px;overflow:hidden;margin-bottom:8px}
+  .timer-bar{height:100%;border-radius:4px;transition:width .9s linear,background .3s}
+  .timer-num{font-size:32px;font-weight:900;margin-bottom:16px;letter-spacing:2px;transition:color .3s}
+  .resp-input{background:rgba(255,255,255,0.07);border:2px solid rgba(0,255,136,0.25);border-radius:12px;padding:14px 16px;color:#fff;font-size:18px;font-weight:700;width:100%;text-align:center;font-family:inherit;letter-spacing:1px}
+  .resp-input::placeholder{color:rgba(255,255,255,0.25)}
+  .load-wrap{padding:32px 0;display:flex;flex-direction:column;align-items:center;gap:16px}
+  .spinner{width:40px;height:40px;border:3px solid rgba(255,255,255,0.1);border-top:3px solid #e0003c;border-radius:50%;animation:spin .8s linear infinite}
+  .load-txt{color:rgba(255,255,255,0.4);font-size:14px}
+
+  /* RESULTADO */
+  .res-ok{font-size:22px;font-weight:800;color:#00ff88;margin-bottom:16px;letter-spacing:1px}
+  .res-fail{font-size:22px;font-weight:800;color:#ff3355;margin-bottom:16px;letter-spacing:1px;animation:shake .4s ease}
+  .res-resp-box{background:rgba(255,255,255,0.06);border-radius:12px;padding:14px;color:#fff;font-size:17px;font-weight:600;margin-bottom:10px;font-style:italic}
+  .res-razon{color:rgba(255,255,255,0.45);font-size:14px;margin-bottom:12px}
+  .res-pts{font-size:26px;font-weight:900;margin-bottom:8px;letter-spacing:1px}
+
+  /* FIN */
+  .fin-title{font-size:28px;font-weight:900;letter-spacing:3px;margin-bottom:6px;text-shadow:0 0 30px rgba(224,0,60,0.6)}
+  .scoreboard{margin-bottom:20px}
+  .score-row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+  .score-left{display:flex;align-items:center;gap:10px}
+
+  /* MODAL */
+  #modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.78);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:999;animation:fadeIn .2s ease}
+  .modal-box{background:rgba(6,10,30,0.98);border:1px solid rgba(224,0,60,0.4);border-radius:22px;padding:36px 28px;max-width:320px;width:88%;text-align:center;box-shadow:0 0 60px rgba(224,0,60,0.3);animation:popIn .25s ease}
+  .modal-title{color:#fff;font-size:20px;font-weight:800;letter-spacing:1px;margin-bottom:8px}
+  .modal-sub{color:rgba(255,255,255,0.4);font-size:13px;margin-bottom:28px}
+
+  /* ANIMATIONS */
+  @keyframes twinkle{from{opacity:.1}to{opacity:.9}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+  @keyframes pulseNum{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+  @keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+  @keyframes glow{0%,100%{text-shadow:0 0 20px #e0003c,0 0 40px #e0003c}50%{text-shadow:0 0 50px #ff3366,0 0 90px #ff3366}}
+  @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  @keyframes popIn{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes slideCard{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .slide-up{animation:slideCard .5s ease both}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div id="app"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   JD MIND TRAP — by José Daniel Aybar
+   Standalone HTML — no dependencies
+═══════════════════════════════════════════════════ */
+
+// ── ESTADO GLOBAL ──────────────────────────────────
+const S = {
+  screen: 'intro',   // intro | config | game | fin
+  modo: null,        // auto | manual
+  nombres: ['Jugador 1', 'Jugador 2'],
+  puntos: [0, 0],
+  turno: 0,
+  ronda: 1,
+  MAX: 10,
+  TIEMPO: 12,
+  pregunta: null,
+  resp: '',
+  tiempo: 12,
+  fase: 'pregunta',  // pregunta | respondiendo | eval | resultado
+  resultado: null,
+  loading: false,
+  showModal: false,
+  pregUsadas: [],
+  timerID: null,
+};
+
+// ── BANCO DE PREGUNTAS ──────────────────────────────
+const BANCO = [
+  {p:"¿De qué color es el sol?",t:"color"},
+  {p:"¿De qué color es la hierba?",t:"color"},
+  {p:"¿De qué color es el carbón?",t:"color"},
+  {p:"¿De qué color es la sangre?",t:"color"},
+  {p:"¿De qué color es el cielo de noche?",t:"color"},
+  {p:"¿De qué color es la leche?",t:"color"},
+  {p:"¿De qué color son los flamencos?",t:"color/animal"},
+  {p:"¿De qué color es el oro?",t:"color/material"},
+  {p:"¿De qué color es el chocolate?",t:"color/sabor"},
+  {p:"¿De qué color es el mar?",t:"color/geografía"},
+  {p:"¿Qué forma tiene la luna llena?",t:"forma"},
+  {p:"¿Qué forma tiene una pizza?",t:"forma/comida"},
+  {p:"¿Qué forma tienen las ruedas de un carro?",t:"forma/vehículo"},
+  {p:"¿Qué forma tiene un huevo?",t:"forma/comida"},
+  {p:"¿Qué forma tiene una pirámide?",t:"forma/estructura"},
+  {p:"¿Qué sabor tiene el azúcar?",t:"sabor"},
+  {p:"¿Qué sabor tiene el limón?",t:"sabor/ácido"},
+  {p:"¿Qué sabor tiene la sal?",t:"sabor"},
+  {p:"¿Qué sabor tiene el chile?",t:"sabor/picante"},
+  {p:"¿Qué sabor tiene el café amargo?",t:"sabor/amargo"},
+  {p:"¿Qué sabor tiene el vinagre?",t:"sabor/ácido"},
+  {p:"¿Qué sabor tiene la miel?",t:"sabor/dulce"},
+  {p:"¿Qué tan caliente es el fuego?",t:"temperatura/calor"},
+  {p:"¿Qué tan frío es el hielo?",t:"temperatura/frío"},
+  {p:"¿Qué tan fría es la nieve?",t:"temperatura/frío"},
+  {p:"¿Qué tan caliente es la lava?",t:"temperatura/extremo"},
+  {p:"¿A qué temperatura hierve el agua?",t:"temperatura/ciencia"},
+  {p:"¿Cuántas patas tiene un perro?",t:"número/animal"},
+  {p:"¿Cuántos días tiene una semana?",t:"número/tiempo"},
+  {p:"¿Cuántos meses tiene un año?",t:"número/tiempo"},
+  {p:"¿Cuántas patas tiene una araña?",t:"número/animal"},
+  {p:"¿Cuántos planetas tiene el sistema solar?",t:"número/espacio"},
+  {p:"¿Cuántos dedos tiene una mano humana?",t:"número/cuerpo"},
+  {p:"¿Cuántos colores tiene el arcoíris?",t:"número/luz"},
+  {p:"¿Cuántos lados tiene un triángulo?",t:"número/forma"},
+  {p:"¿Cuántos ojos tiene un ciclope?",t:"número/mitología"},
+  {p:"¿Cuánto pesa una pluma?",t:"peso/liviano"},
+  {p:"¿Qué tan pesado es un elefante?",t:"peso/animal"},
+  {p:"¿Cuánto pesa una nube?",t:"peso/naturaleza"},
+  {p:"¿Qué tan grande es el sol comparado con la Tierra?",t:"tamaño/espacio"},
+  {p:"¿Qué tan pequeña es una hormiga?",t:"tamaño/animal"},
+  {p:"¿Qué tan grande es una ballena azul?",t:"tamaño/animal"},
+  {p:"¿Qué tan rápido va un caracol?",t:"velocidad/lento"},
+  {p:"¿Qué tan rápido vuela una bala?",t:"velocidad/rápido"},
+  {p:"¿Qué tan rápido corre un guepardo?",t:"velocidad/animal"},
+  {p:"¿Qué tan lento crece el cabello?",t:"velocidad/cuerpo"},
+  {p:"¿Qué tan rápido viaja la luz?",t:"velocidad/física"},
+  {p:"¿En qué continente está África?",t:"geografía/continente"},
+  {p:"¿Cuál es el océano más grande del mundo?",t:"geografía/océano"},
+  {p:"¿En qué dirección sale el sol?",t:"geografía/orientación"},
+  {p:"¿Qué tan alto es el Monte Everest?",t:"geografía/altura"},
+  {p:"¿Cuál es el desierto más caliente del mundo?",t:"geografía/clima"},
+  {p:"¿Qué tan profundo es el océano?",t:"geografía/profundidad"},
+  {p:"¿Qué tan salado es el mar?",t:"sabor/geografía"},
+  {p:"¿Qué tan oscuro es el fondo del mar?",t:"luz/geografía"},
+  {p:"¿De qué está hecha la nieve?",t:"ciencia/material"},
+  {p:"¿Qué necesitan las plantas para vivir?",t:"ciencia/naturaleza"},
+  {p:"¿Cuánto tiempo tarda la Tierra en girar una vez?",t:"ciencia/astronomía"},
+  {p:"¿De qué está hecho el diamante?",t:"ciencia/material"},
+  {p:"¿Qué tan caliente es el núcleo de la Tierra?",t:"ciencia/geología"},
+  {p:"¿Qué hace el imán con el metal?",t:"ciencia/física"},
+  {p:"¿Qué tan fuerte es la gravedad en la Luna?",t:"física/espacio"},
+  {p:"¿Cuánto tiempo tarda la luz del sol en llegar a la Tierra?",t:"ciencia/espacio"},
+  {p:"¿Cuántos huesos tiene el cuerpo humano?",t:"cuerpo/anatomía"},
+  {p:"¿Cuántas horas duerme un adulto normalmente?",t:"cuerpo/salud"},
+  {p:"¿Qué órgano bombea la sangre?",t:"cuerpo/anatomía"},
+  {p:"¿Qué tan duro es el esmalte de los dientes?",t:"cuerpo/dureza"},
+  {p:"¿Cuánto tiempo vive una tortuga?",t:"animal/longevidad"},
+  {p:"¿Qué tan alto salta un canguro?",t:"animal/capacidad"},
+  {p:"¿Cuánto tiempo duerme un oso en hibernación?",t:"animal/comportamiento"},
+  {p:"¿Cuántos estómagos tiene una vaca?",t:"animal/anatomía"},
+  {p:"¿Qué tan lejos puede ver un águila?",t:"animal/sentido"},
+  {p:"¿Cuánto tiempo puede vivir un pez fuera del agua?",t:"animal/supervivencia"},
+  {p:"¿Qué tan duro es el acero?",t:"material/dureza"},
+  {p:"¿Cuántos años vive un árbol secoya?",t:"naturaleza/longevidad"},
+  {p:"¿Qué tan brillante es el sol comparado con una vela?",t:"luz/intensidad"},
+  {p:"¿Cuánto pesa un bebé recién nacido?",t:"peso/cuerpo"},
+  {p:"¿De qué material están hechos los huesos?",t:"cuerpo/material"},
+  {p:"¿Qué tan rápido late el corazón humano?",t:"cuerpo/velocidad"},
+  {p:"¿Cuántas rayas tiene una cebra?",t:"animal/apariencia"},
+  {p:"¿Qué tan venenosa es una cobra?",t:"animal/peligro"},
+  {p:"¿Cuánto mide un edificio de 10 pisos?",t:"tamaño/estructura"},
+  {p:"¿Qué tan frío es el espacio exterior?",t:"temperatura/espacio"},
+  {p:"¿Cuántos dientes tiene un adulto?",t:"número/cuerpo"},
+  {p:"¿De qué color son los ojos de un oso polar?",t:"color/animal"},
+  {p:"¿Qué tan pesado es el planeta Júpiter?",t:"peso/espacio"},
+  {p:"¿Qué tan larga es la Gran Muralla China?",t:"tamaño/geografía"},
+];
+
+// ── SVG CREWMATES ───────────────────────────────────
+function crew(color, size=48, hat=false) {
+  const h = hat ? `<rect x="16" y="7" width="16" height="4" rx="2" fill="#ffd700"/>` : '';
+  return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none">
+    <ellipse cx="24" cy="32" rx="14" ry="12" fill="${color}"/>
+    <ellipse cx="24" cy="20" rx="12" ry="13" fill="${color}"/>
+    <ellipse cx="28" cy="18" rx="7" ry="5" fill="#99ddff" opacity=".85"/>
+    <ellipse cx="24" cy="36" rx="6" ry="4" fill="${color}"/>
+    <ellipse cx="14" cy="34" rx="4" ry="6" fill="${color}"/>
+    <ellipse cx="34" cy="34" rx="4" ry="6" fill="${color}"/>
+    ${h}
+  </svg>`;
+}
+
+const COLORS = ['#e0003c','#00c3ff'];
+
+// ── STARS ───────────────────────────────────────────
+(function(){
+  const c = document.getElementById('stars');
+  for(let i=0;i<60;i++){
+    const d = document.createElement('div');
+    d.className='star';
+    const x=(i*37.3+11)%100, y=(i*59.7+23)%100;
+    const sz=(i%3)*.7+.5, del=(i%5)*.8, dur=(i%4)*.7+2;
+    d.style.cssText=`left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;animation:twinkle ${dur}s ${del}s infinite alternate`;
+    c.appendChild(d);
+  }
+})();
+
+// ── RENDER ENGINE ───────────────────────────────────
+function render() {
+  const app = document.getElementById('app');
+  if(S.screen==='intro') app.innerHTML = renderIntro();
+  else if(S.screen==='config') app.innerHTML = renderConfig();
+  else if(S.screen==='game') renderGame();
+  else if(S.screen==='fin') app.innerHTML = renderFin();
+  bindEvents();
+}
+
+// ── INTRO ───────────────────────────────────────────
+function renderIntro() {
+  return `
+  <div class="card slide-up">
+    <div class="logo-row">
+      ${crew('#e0003c',52,false)}
+      <div class="logo-text">
+        <span class="jd">JD</span>
+        <span class="mindtrap">MIND TRAP</span>
+      </div>
+      ${crew('#00c3ff',52,true)}
+    </div>
+    <p class="tagline">¿Puedes mentir con lógica?</p>
+
+    <div class="creator-tag">
+      <div class="creator-dot"></div>
+      <span class="creator-txt">Creado por</span>
+      <span class="creator-name">José Daniel Aybar</span>
+    </div>
+
+    <div class="rule-box">
+      ${[['❓','Se hace una pregunta obvia'],['🤯','Responde ABSURDO pero relacionado'],['⏱️','Solo '+S.TIEMPO+' segundos'],['✅','Absurdo + lógico = +1 punto'],['❌','Sin relación = −1 punto']].map(([i,t])=>`
+        <div class="rule-row"><span class="rule-ico">${i}</span><span class="rule-txt">${t}</span></div>
+      `).join('')}
+    </div>
+    <button class="btn-primary" id="btn-play">ENTRAR A LA NAVE →</button>
+  </div>`;
+}
+
+// ── CONFIG ──────────────────────────────────────────
+function renderConfig() {
+  return `
+  <div class="card slide-up">
+    <div style="margin-bottom:24px">
+      <span class="jd-sm">JD</span>
+      <span style="font-size:18px;font-weight:700;color:rgba(255,255,255,0.4);letter-spacing:4px"> MIND TRAP</span>
+    </div>
+    <p class="section-label">TRIPULANTES</p>
+    <div class="players-row">
+      ${[0,1].map(i=>`
+        <div class="player-card">
+          ${crew(COLORS[i],40,i===1)}
+          <input class="name-input" id="name-${i}" value="${S.nombres[i]}" placeholder="Jugador ${i+1}" maxlength="12">
+        </div>
+      `).join('')}
+    </div>
+    <p class="section-label">MODO DE PREGUNTAS</p>
+    <div class="modos-row">
+      <button class="modo-card ${S.modo==='auto'?'modo-on-r':''}" id="modo-auto">
+        <span style="font-size:28px">🤖</span>
+        <span class="modo-title">IA Pregunta</span>
+        <span class="modo-sub">La nave genera</span>
+      </button>
+      <button class="modo-card ${S.modo==='manual'?'modo-on-b':''}" id="modo-manual">
+        <span style="font-size:28px">✍️</span>
+        <span class="modo-title">Yo Pregunto</span>
+        <span class="modo-sub">Ustedes crean</span>
+      </button>
+    </div>
+    ${S.modo ? `<button class="btn-primary" id="btn-start">¡INICIAR MISIÓN!</button>` : ''}
+    <button class="btn-sec" id="btn-back-intro">← Volver</button>
+  </div>`;
+}
+
+// ── GAME ────────────────────────────────────────────
+function renderGame() {
+  const app = document.getElementById('app');
+  app.style.cssText='position:relative;z-index:1;min-height:100vh;padding:0;justify-content:flex-start;align-items:stretch;display:block';
+
+  const jA = S.turno % 2;
+  const jP = jA===0?1:0;
+  const tColor = S.tiempo>7?'#00ff88':S.tiempo>4?'#ffd700':'#ff3355';
+  const pct = (S.tiempo/S.TIEMPO)*100;
+
+  let inner = '';
+
+  if(S.fase==='pregunta' && !S.loading) {
+    const isManual = S.modo==='manual';
+    inner = `
+      <div class="badge" style="background:${isManual?'rgba(0,195,255,0.15)':'rgba(224,0,60,0.15)'};color:${isManual?'#00c3ff':'#ff3366'};border-color:${isManual?'#00c3ff':'#ff3366'}">
+        ${isManual ? S.nombres[jP]+' escribe la pregunta' : 'Turno de '+S.nombres[jA]}
+      </div>
+      ${isManual ? `
+        <textarea id="preg-manual" rows="3" placeholder="Escribe una pregunta obvia... ej: ¿De qué color es el cielo?">${S.pregManual||''}</textarea>
+        <button class="btn-primary" id="btn-confirmar" ${!(S.pregManual||'').trim()?'disabled':''}>LANZAR PREGUNTA →</button>
+      ` : `
+        <div class="preg-box">${S.pregunta?S.pregunta.p:'...'}</div>
+        <p class="hint">${S.nombres[jA]}, prepárate para responder absurdo 🤡</p>
+        <button class="btn-primary" id="btn-confirmar">¡LISTO, RESPONDER!</button>
+      `}`;
+  }
+
+  if(S.loading) {
+    inner = `<div class="load-wrap"><div class="spinner"></div><p class="load-txt">${S.fase==='eval'?'La IA está juzgando...':'Generando pregunta...'}</p></div>`;
+  }
+
+  if(S.fase==='respondiendo') {
+    inner = `
+      <div class="badge" style="background:rgba(0,255,136,0.1);color:#00ff88;border-color:#00ff88">🎯 ${S.nombres[jA]} responde</div>
+      <div class="preg-box">${S.pregunta.p}</div>
+      <div class="timer-track"><div class="timer-bar" style="width:${pct}%;background:${tColor};box-shadow:0 0 12px ${tColor}"></div></div>
+      <div class="timer-num" id="timer-display" style="color:${tColor};${S.tiempo<=3?'animation:pulseNum .5s infinite':''}">${S.tiempo}s</div>
+      <input class="resp-input" id="resp-input" type="text" value="${S.resp||''}" placeholder="Respuesta absurda aquí..." autocomplete="off" autocorrect="off">
+      <button class="btn-primary" id="btn-enviar" style="margin-top:8px" ${!(S.resp||'').trim()?'disabled':''}>ENVIAR</button>`;
+  }
+
+  if(S.fase==='resultado' && S.resultado) {
+    const r = S.resultado;
+    inner = `
+      <div style="animation:popIn .4s ease both">
+        <div class="${r.valida?'res-ok':'res-fail'}">${r.valida?'✅ ¡ABSURDO VÁLIDO!':'❌ ABSURDO INVÁLIDO'}</div>
+        <div class="res-resp-box">"${r.respuesta}"</div>
+        <div class="res-razon">${r.razon}</div>
+        <div class="res-pts" style="color:${r.puntos>0?'#00ff88':'#ff3355'};${r.puntos!==0?'animation:pulseNum .8s 2':''}">${r.puntos>0?'+'+r.puntos:r.puntos} punto para ${S.nombres[jA]}</div>
+        <button class="btn-primary" id="btn-siguiente">${S.ronda>=S.MAX?'VER RESULTADO FINAL 🏆':'SIGUIENTE RONDA →'}</button>
+      </div>`;
+  }
+
+  app.innerHTML = `
+    ${S.showModal ? renderModal() : ''}
+    <div id="hud">
+      ${[0,1].map(i=>`
+        <div class="hud-player ${jA===i && S.fase==='respondiendo'?'hud-active':''}">
+          ${crew(COLORS[i],26,i===1)}
+          <div class="hud-info">
+            <span class="hud-name">${S.nombres[i]}</span>
+            <span class="hud-pts" style="color:${COLORS[i]}">${S.puntos[i]} pts</span>
+          </div>
+        </div>
+      `).join('')}
+      <div class="hud-center"><span class="hud-ronda-num">${S.ronda}</span><span class="hud-ronda-txt">/${S.MAX}</span></div>
+      <button class="exit-btn" id="btn-exit">✕</button>
+    </div>
+    <div id="game-wrap">
+      <div class="card slide-up">${inner}</div>
+    </div>`;
+}
+
+function renderModal() {
+  return `<div id="modal-overlay">
+    <div class="modal-box">
+      <div style="font-size:52px;margin-bottom:12px">🚀</div>
+      <div class="modal-title">¿Abandonar la misión?</div>
+      <p class="modal-sub">El progreso de esta partida se perderá.</p>
+      <button class="btn-primary" id="btn-confirmar-salir">SALIR AL INICIO</button>
+      <button class="btn-sec" id="btn-cancelar-salir">CANCELAR, SEGUIR JUGANDO</button>
+    </div>
+  </div>`;
+}
+
+// ── FIN ─────────────────────────────────────────────
+function renderFin() {
+  const g = S.puntos[0]>S.puntos[1]?0:S.puntos[1]>S.puntos[0]?1:-1;
+  return `
+  <div class="card slide-up">
+    <div style="margin-bottom:16px">${g>=0?crew(COLORS[g],80,g===1):'<span style="font-size:72px">🤝</span>'}</div>
+    <div class="fin-title">${g===-1?'¡EMPATE!':S.nombres[g]+' GANA'}</div>
+    <p style="color:rgba(255,255,255,0.35);font-size:13px;margin-bottom:20px">${g===-1?'Dos mentes igual de absurdas':'El absurdo más lógico de la nave'}</p>
+    <div class="scoreboard">
+      ${[0,1].map(i=>`
+        <div class="score-row" style="${i===g?`border-color:${COLORS[i]};background:${COLORS[i]}18`:''}" >
+          <div class="score-left">${crew(COLORS[i],32,i===1)}<span style="font-size:15px;font-weight:600">${S.nombres[i]}</span></div>
+          <span style="color:${COLORS[i]};font-size:28px;font-weight:900">${S.puntos[i]}</span>
+        </div>
+      `).join('')}
+    </div>
+    <button class="btn-primary" id="btn-replay">JUGAR DE NUEVO</button>
+    <button class="btn-sec" id="btn-back-home">← Inicio</button>
+  </div>`;
+}
+
+// ── BIND EVENTS ─────────────────────────────────────
+function bindEvents() {
+  const $ = id => document.getElementById(id);
+
+  $('btn-play')?.addEventListener('click', ()=>{ S.screen='config'; render(); });
+  $('btn-back-intro')?.addEventListener('click', ()=>{ S.screen='intro'; render(); });
+
+  $('modo-auto')?.addEventListener('click', ()=>{ S.modo='auto'; render(); });
+  $('modo-manual')?.addEventListener('click', ()=>{ S.modo='manual'; render(); });
+
+  $('name-0')?.addEventListener('input', e=>{ S.nombres[0]=e.target.value||'Jugador 1'; });
+  $('name-1')?.addEventListener('input', e=>{ S.nombres[1]=e.target.value||'Jugador 2'; });
+
+  $('btn-start')?.addEventListener('click', iniciarJuego);
+
+  $('preg-manual')?.addEventListener('input', e=>{
+    S.pregManual = e.target.value;
+    const btn = $('btn-confirmar');
+    if(btn) btn.disabled = !e.target.value.trim();
+  });
+
+  $('btn-confirmar')?.addEventListener('click', confirmarPregunta);
+
+  $('resp-input')?.addEventListener('input', e=>{
+    S.resp = e.target.value;
+    const btn = $('btn-enviar');
+    if(btn) btn.disabled = !e.target.value.trim();
+  });
+  $('resp-input')?.addEventListener('keydown', e=>{ if(e.key==='Enter' && (S.resp||'').trim()) enviarRespuesta(); });
+
+  $('btn-enviar')?.addEventListener('click', ()=>enviarRespuesta());
+  $('btn-siguiente')?.addEventListener('click', siguienteTurno);
+
+  $('btn-exit')?.addEventListener('click', ()=>{ S.showModal=true; renderGame(); bindEvents(); });
+  $('btn-confirmar-salir')?.addEventListener('click', ()=>{
+    clearTimeout(S.timerID);
+    S.showModal=false;
+    resetFull();
+    S.screen='intro';
+    document.getElementById('app').style.cssText='';
+    render();
+  });
+  $('btn-cancelar-salir')?.addEventListener('click', ()=>{ S.showModal=false; renderGame(); bindEvents(); });
+
+  $('btn-replay')?.addEventListener('click', ()=>{ resetFull(); S.screen='config'; render(); });
+  $('btn-back-home')?.addEventListener('click', ()=>{ resetFull(); S.screen='intro'; render(); });
+}
+
+// ── GAME LOGIC ───────────────────────────────────────
+async function iniciarJuego() {
+  S.nombres[0] = document.getElementById('name-0')?.value || S.nombres[0];
+  S.nombres[1] = document.getElementById('name-1')?.value || S.nombres[1];
+  S.puntos=[0,0]; S.turno=0; S.ronda=1;
+  S.pregUsadas=[]; S.resultado=null; S.showModal=false;
+  S.fase='pregunta'; S.screen='game';
+  document.getElementById('app').style.cssText='';
+  if(S.modo==='auto'){
+    S.loading=true; renderGame(); bindEvents();
+    S.pregunta = await getPregunta([]);
+    S.pregUsadas.push(S.pregunta.p);
+    S.loading=false;
+  } else { S.pregunta=null; S.pregManual=''; }
+  renderGame(); bindEvents();
+}
+
+function confirmarPregunta() {
+  if(S.modo==='manual'){
+    const txt = (S.pregManual||'').trim();
+    if(!txt) return;
+    S.pregunta={p:txt,t:'general'};
+    S.pregManual='';
+  }
+  S.fase='respondiendo'; S.tiempo=S.TIEMPO; S.resp='';
+  renderGame(); bindEvents();
+  startTimer();
+  setTimeout(()=>document.getElementById('resp-input')?.focus(),150);
+}
+
+function startTimer(){
+  clearTimeout(S.timerID);
+  S.timerID = setInterval(()=>{
+    S.tiempo--;
+    const disp = document.getElementById('timer-display');
+    const bar = document.querySelector('.timer-bar');
+    const tColor = S.tiempo>7?'#00ff88':S.tiempo>4?'#ffd700':'#ff3355';
+    const pct=(S.tiempo/S.TIEMPO)*100;
+    if(disp){ disp.textContent=S.tiempo+'s'; disp.style.color=tColor; disp.style.animation=S.tiempo<=3?'pulseNum .5s infinite':'none'; }
+    if(bar){ bar.style.width=pct+'%'; bar.style.background=tColor; bar.style.boxShadow=`0 0 12px ${tColor}`; }
+    if(S.tiempo<=0){ clearInterval(S.timerID); enviarRespuesta(true); }
+  },1000);
+}
+
+async function enviarRespuesta(timeout=false){
+  clearInterval(S.timerID);
+  const r = timeout?'(tiempo agotado)':(S.resp||'').trim();
+  if(!r && !timeout) return;
+  S.fase='eval'; S.loading=true;
+  renderGame(); bindEvents();
+  let res;
+  if(timeout||!(S.resp||'').trim()) res={valida:false,razon:'¡Se acabó el tiempo!',puntos:-1};
+  else res = await evaluar(S.pregunta.p, r, S.pregunta.t);
+  S.puntos[S.turno%2] += res.puntos;
+  S.resultado={...res,respuesta:r};
+  S.loading=false; S.fase='resultado';
+  renderGame(); bindEvents();
+}
+
+async function siguienteTurno(){
+  if(S.ronda>=S.MAX){ S.screen='fin'; document.getElementById('app').style.cssText=''; render(); return; }
+  S.turno++; S.ronda++;
+  S.fase='pregunta'; S.resultado=null; S.resp='';
+  if(S.modo==='auto'){
+    S.loading=true; renderGame(); bindEvents();
+    S.pregunta = await getPregunta(S.pregUsadas);
+    S.pregUsadas.push(S.pregunta.p);
+    S.loading=false;
+  } else { S.pregunta=null; S.pregManual=''; }
+  renderGame(); bindEvents();
+}
+
+function resetFull(){
+  clearInterval(S.timerID);
+  S.puntos=[0,0]; S.turno=0; S.ronda=1;
+  S.pregunta=null; S.pregManual=''; S.resp='';
+  S.tiempo=S.TIEMPO; S.fase='pregunta';
+  S.resultado=null; S.loading=false; S.showModal=false;
+  S.pregUsadas=[];
+}
+
+// ── API CALLS ────────────────────────────────────────
+async function evaluar(pregunta, respuesta, tema){
+  try{
+    const r = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:120,
+        messages:[{role:'user',content:`Eres juez de un juego de respuestas ABSURDAS con lógica.
+REGLA: la respuesta debe ser obviamente incorrecta en la realidad PERO tener conexión temática con la pregunta.
+PREGUNTA: "${pregunta}" — TEMA: ${tema}
+RESPUESTA: "${respuesta}"
+¿Es absurda pero relacionada con el tema? Responde SOLO JSON sin markdown:
+{"valida":true,"razon":"máximo 8 palabras","puntos":1}`}],
+      })
+    });
+    const d=await r.json();
+    const txt=d.content.map(b=>b.text||'').join('').replace(/```json|```/g,'').trim();
+    return JSON.parse(txt);
+  }catch{ return{valida:Math.random()>.5,razon:'La IA dudó...',puntos:0}; }
+}
+
+async function getPregunta(usadas){
+  try{
+    const excl = usadas.length>0?`NO repitas estas: ${usadas.slice(-20).join(' | ')}`:'';
+    const r = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:100,
+        messages:[{role:'user',content:`Genera UNA pregunta obvia sobre el mundo real. Categorías: colores, sabores, temperaturas, geografía, animales, cuerpo humano, ciencia, velocidad, tamaño, peso, espacio, historia, cultura, comida, deportes, tecnología. La respuesta correcta debe ser muy obvia para todos.
+${excl}
+Solo JSON sin markdown: {"p":"¿...?","t":"categoría"}`}],
+      })
+    });
+    const d=await r.json();
+    const txt=d.content.map(b=>b.text||'').join('').replace(/```json|```/g,'').trim();
+    const parsed=JSON.parse(txt);
+    if(usadas.includes(parsed.p)) throw new Error('repetida');
+    return parsed;
+  }catch{
+    const disponibles=BANCO.filter(q=>!usadas.includes(q.p));
+    const pool=disponibles.length>0?disponibles:BANCO;
+    return pool[Math.floor(Math.random()*pool.length)];
+  }
+}
+
+// ── INIT ─────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
